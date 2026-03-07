@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KKEA Honey - Natural Wellness Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gold: #e8b13e;
+            --primary-gold-dark: #c9962e;
+            --forest-green: #2d3e2f;
+            --forest-green-dark: #1e2b1f;
+            --cream-bg: #f9f7f3;
+            --white: #ffffff;
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--cream-bg);
+            color: var(--forest-green);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 70px;
+        }
+
+        @media (min-width: 769px) {
+            body {
+                padding-bottom: 0;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== CLEAN NAVIGATION ===== */
+        nav {
+            background: var(--white);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== CUSTOM LOGO ===== */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--forest-green);
+            text-decoration: none;
+        }
+
+        .logo-svg {
+            width: 42px;
+            height: 42px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-main {
+            letter-spacing: -0.5px;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            color: var(--primary-gold);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--forest-green);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.4rem 0;
+            cursor: pointer;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-gold);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--forest-green);
+            transition: var(--transition);
+            padding: 0.5rem;
+            border-radius: 8px;
+        }
+
+        .cart-icon:hover {
+            background: rgba(232, 177, 62, 0.1);
+            color: var(--primary-gold);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--primary-gold);
+            color: var(--forest-green);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* ===== MOBILE BOTTOM NAV ===== */
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.7rem 0;
+            border-top: 1px solid rgba(0,0,0,0.08);
+            z-index: 1000;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            color: var(--forest-green);
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 0.3rem 0.5rem;
+            cursor: pointer;
+            width: 20%;
+        }
+
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+        }
+
+        .mobile-nav-item.active,
+        .mobile-nav-item:hover {
+            color: var(--primary-gold);
+        }
+
+        @media (min-width: 769px) {
+            .mobile-bottom-nav {
+                display: none;
+            }
+        }
+
+        /* ===== PAGES ===== */
+        .page {
+            display: none;
+            min-height: calc(100vh - 160px);
+            padding: 2rem 0 4rem;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ===== HERO SECTION WITH SPECIAL ANIMATIONS ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--forest-green) 0%, #3a503b 50%, var(--forest-green-dark) 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Animated honey drops */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 80%, rgba(232,177,62,0.15) 0%, transparent 25%),
+                        radial-gradient(circle at 80% 20%, rgba(232,177,62,0.1) 0%, transparent 30%),
+                        radial-gradient(circle at 50% 50%, rgba(255,215,0,0.08) 0%, transparent 40%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% { opacity: 0.7; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Floating honey drops animation */
+        .honey-drop {
+            position: absolute;
+            width: 12px;
+            height: 20px;
+            background: linear-gradient(to bottom, var(--primary-gold), #ffd700);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0.8;
+            animation: floatDrop 6s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .honey-drop:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; animation-duration: 7s; }
+        .honey-drop:nth-child(2) { left: 25%; top: 10%; animation-delay: 1s; animation-duration: 8s; }
+        .honey-drop:nth-child(3) { left: 70%; top: 15%; animation-delay: 2s; animation-duration: 6s; }
+        .honey-drop:nth-child(4) { left: 85%; top: 25%; animation-delay: 0.5s; animation-duration: 9s; }
+        .honey-drop:nth-child(5) { left: 45%; top: 5%; animation-delay: 1.5s; animation-duration: 7.5s; }
+
+        @keyframes floatDrop {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.8;
+            }
+            25% {
+                transform: translateY(-30px) rotate(5deg) scale(1.1);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-60px) rotate(0deg) scale(0.95);
+                opacity: 0.9;
+            }
+            75% {
+                transform: translateY(-30px) rotate(-5deg) scale(1.05);
+                opacity: 1;
+            }
+        }
+
+        /* Animated bee */
+        .hero-bee {
+            position: absolute;
+            font-size: 2rem;
+            animation: flyBee 12s linear infinite;
+            z-index: 2;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .hero-bee:nth-child(6) { top: 15%; left: -10%; animation-delay: 0s; }
+        .hero-bee:nth-child(7) { top: 30%; right: -10%; animation-delay: 3s; animation-direction: reverse; }
+
+        @keyframes flyBee {
+            0% { transform: translateX(0) translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            45% { opacity: 1; }
+            55% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateX(calc(100vw + 100px)) translateY(-20px) rotate(5deg);
+                opacity: 0;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #fff, #ffd700, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero-tagline {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.2rem 0 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-tagline span {
+            background: rgba(255,255,255,0.12);
+            padding: 0.35rem 1rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-btn {
+            background: var(--primary-gold);
+            color: var(--forest-green);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+            border: 2px solid transparent;
+        }
+
+        .hero-btn:hover {
+            background: var(--white);
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        /* ===== FEATURES SECTION (CLEAN) ===== */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 1.8rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .feature-icon {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary-gold);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.6rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* ===== PRODUCT SECTIONS (CLEAN) ===== */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin: 2.5rem 0 1.5rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: var(--primary-gold);
+            border-radius: 2px;
+        }
+
+        .product-showcase,
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin: 1.5rem 0;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-4px);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, rgba(232,177,62,0.08), rgba(232,177,62,0.03));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--primary-gold);
+            color: var(--forest-green);
+            padding: 0.25rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-info {
+            padding: 1.3rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .product-description {
+            color: #666;
+            margin: 0.4rem 0 0.8rem;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            color: var(--primary-gold);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin: 0.4rem 0;
+        }
+
+        .add-to-cart {
+            background: var(--forest-green);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            margin-top: auto;
+        }
+
+        .add-to-cart:hover {
+            background: var(--forest-green-dark);
+        }
+
+        /* ===== TESTIMONIALS (CLEAN) ===== */
+        .testimonials {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: var(--border-radius-lg);
+            margin: 3rem 0;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .testimonials h2 {
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--cream-bg);
+            padding: 1.8rem;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .author-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--forest-green);
+            font-size: 1.1rem;
+        }
+
+        /* ===== BLOG (CLEAN) ===== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .blog-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.06);
+            transition: var(--transition);
+        }
+
+        .blog-card:hover {
+            border-color: var(--primary-gold);
+        }
+
+        .blog-image {
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-gold-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 1.3rem;
+        }
+
+        .blog-category {
+            background: var(--primary-gold);
+            color: var(--forest-green);
+            padding: 0.25rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+
+        .blog-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .blog-excerpt {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .read-more {
+            color: var(--primary-gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        /* ===== BOOKING FORM (CLEAN) ===== */
+        .booking-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            max-width: 650px;
+            margin: 2rem auto;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .form-group {
+            margin-bottom: 1.3rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--cream-bg);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            background: white;
+        }
+
+        .submit-btn {
+            background: var(--primary-gold);
+            color: var(--forest-green);
+            border: none;
+            padding: 1rem;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-gold-dark);
+        }
+
+        /* ===== CONTACT (CLEAN) ===== */
+        .contact-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            max-width: 650px;
+            margin: 2rem auto;
+            border: 1px solid rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin: 1rem 0;
+            padding: 0.8rem;
+            background: var(--cream-bg);
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .contact-icon {
+            font-size: 1.3rem;
+            color: var(--primary-gold);
+            min-width: 24px;
+            margin-top: 3px;
+        }
+
+        .contact-text a {
+            color: var(--forest-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-text a:hover {
+            color: var(--primary-gold);
+        }
+
+        /* ===== MODALS & SIDEBARS (CLEAN) ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            width: 90%;
+            max-width: 850px;
+            border-radius: var(--border-radius-lg);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close:hover {
+            background: #f5f5f5;
+            color: var(--forest-green);
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background: var(--white);
+            border-left: 1px solid rgba(0,0,0,0.1);
+            transition: var(--transition);
+            z-index: 2000;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 1.2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .cart-item-image {
+            width: 55px;
+            height: 55px;
+            border-radius: 8px;
+            background: var(--cream-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            font-size: 1rem;
+        }
+
+        .cart-item-price {
+            color: var(--primary-gold);
+            font-weight: 700;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 0.3rem;
+        }
+
+        .quantity-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--cream-bg);
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-gold);
+            color: white;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.2rem;
+        }
+
+        .cart-total {
+            margin: 1.5rem 0;
+            padding: 1.2rem;
+            background: var(--cream-bg);
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .checkout-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 1rem;
+            width: 100%;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            transition: var(--transition);
+        }
+
+        .checkout-btn:hover {
+            background: #128C7E;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: #999;
+        }
+
+        .empty-cart i {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+            opacity: 0.4;
+        }
+
+        /* ===== BLOG DETAIL (CLEAN) ===== */
+        .blog-detail-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid rgba(0,0,0,0.06);
+            line-height: 1.7;
+        }
+
+        .blog-detail-content h2 {
+            margin: 1.5rem 0 0.8rem;
+            font-size: 1.6rem;
+        }
+
+        .blog-detail-content h3 {
+            margin: 1.2rem 0 0.6rem;
+            font-size: 1.4rem;
+        }
+
+        .comments-section {
+            margin-top: 2.5rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid #eee;
+        }
+
+        .comment {
+            background: var(--cream-bg);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .comment-author {
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .comment-date {
+            color: #999;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* ===== NEWSLETTER (CLEAN) ===== */
+        .newsletter {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: var(--border-radius-lg);
+            margin: 3rem 0;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .newsletter h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .newsletter p {
+            margin-bottom: 1.5rem;
+            color: #666;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 450px;
+            margin: 0 auto;
+            gap: 0.5rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: var(--cream-bg);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            background: white;
+        }
+
+        .newsletter-form button {
+            background: var(--primary-gold);
+            color: var(--forest-green);
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background: var(--primary-gold-dark);
+        }
+
+        /* ===== FOOTER (CLEAN) ===== */
+        footer {
+            background: var(--forest-green);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.2rem;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 0.6rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 35px;
+            height: 2px;
+            background: var(--primary-gold);
+            border-radius: 2px;
+        }
+
+        .footer-section p {
+            margin-bottom: 0.7rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+            margin: 0.3rem 0;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-gold);
+            color: var(--forest-green);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 0.8rem 15px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .hero p {
+                font-size: 1.15rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+            
+            .product-grid,
+            .product-showcase,
+            .blog-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 1.3rem;
+            }
+            
+            .booking-form,
+            .contact-card {
+                padding: 1.8rem;
+                margin: 1.5rem;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form button {
+                padding: 0.9rem;
+            }
+            
+            body {
+                padding-bottom: 72px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 3.5rem 1.5rem;
+                border-radius: 16px;
+            }
+            
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                padding: 1.5rem;
+                width: 95%;
+            }
+        }
+
+        /* ===== UTILITY ===== */
+        .text-center { text-align: center; }
+        .hidden { display: none !important; }
+        
+        /* Focus styles */
+        a:focus, button:focus, input:focus, select:focus, textarea:focus {
+            outline: 2px solid var(--primary-gold);
+            outline-offset: 2px;
+        }
+        
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .honey-drop, .hero-bee {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Desktop Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home'); return false;">
+                <!-- Custom SVG Logo -->
+                <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Honey pot base -->
+                    <ellipse cx="50" cy="75" rx="30" ry="8" fill="#e8b13e" opacity="0.3"/>
+                    <path d="M35 40 Q50 25 65 40 L60 70 Q50 75 40 70 Z" fill="#e8b13e"/>
+                    <path d="M38 42 Q50 30 62 42 L58 68 Q50 72 42 68 Z" fill="#ffd700"/>
+                    
+                    <!-- Honey drip -->
+                    <path d="M50 70 Q55 75 50 80 Q45 75 50 70" fill="#ffd700"/>
+                    <circle cx="50" cy="82" r="3" fill="#e8b13e"/>
+                    
+                    <!-- Bee -->
+                    <circle cx="75" cy="35" r="6" fill="#2d3e2f"/>
+                    <ellipse cx="75" cy="35" rx="8" ry="4" fill="#e8b13e" opacity="0.8"/>
+                    <path d="M70 32 Q65 28 68 35 M80 32 Q85 28 82 35" stroke="#2d3e2f" stroke-width="1.5" fill="none"/>
+                    <circle cx="73" cy="34" r="1.5" fill="white"/>
+                    <circle cx="77" cy="34" r="1.5" fill="white"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-main">KKEA Honey</span>
+                    <span class="logo-tagline">Natural Wellness</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a onclick="showPage('home')" class="active">Home</a>
+                <a onclick="showPage('shop')">Shop</a>
+                <a onclick="showPage('booking')">Book Counseling</a>
+                <a onclick="showPage('blog')">Blog</a>
+                <a onclick="showPage('contact')">Contact</a>
+                <div class="cart-icon" onclick="toggleCart()" aria-label="View cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+        <div class="mobile-nav-item active" onclick="showPage('home')">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="mobile-nav-item" onclick="showPage('shop')">
+            <i class="fas fa-store"></i>
+            <span>Shop</span>
+        </div>
+        <div class="mobile-nav-item" onclick="showPage('booking')">
+            <i class="fas fa-calendar-check"></i>
+            <span>Book</span>
+        </div>
+        <div class="mobile-nav-item" onclick="showPage('blog')">
+            <i class="fas fa-newspaper"></i>
+            <span>Blog</span>
+        </div>
+        <div class="mobile-nav-item" onclick="toggleCart(); closeCartAfterAction();">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+        </div>
+    </div>
+
+    <!-- Pages Container -->
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <!-- Animated honey drops -->
+                <div class="honey-drop"></div>
+                <div class="honey-drop"></div>
+                <div class="honey-drop"></div>
+                <div class="honey-drop"></div>
+                <div class="honey-drop"></div>
+                <!-- Animated bees -->
+                <div class="hero-bee">🐝</div>
+                <div class="hero-bee">🐝</div>
+                
+                <div class="hero-content">
+                    <h1>Sweetness From Nature</h1>
+                    <p>Pure · Raw · Delicious · Locally Harvested</p>
+                    <div class="hero-tagline">
+                        <span>🌿 100% Natural</span>
+                        <span>🐝 Local Nigerian Bees</span>
+                        <span>💪 Rich in Antioxidants</span>
+                    </div>
+                    <p style="margin: 1.2rem 0 1.8rem; font-weight: 300; opacity: 0.95; max-width: 600px; margin-left: auto; margin-right: auto;">
+                        Experience the golden goodness of our artisanal honey and natural wellness products. 
+                        Sourced ethically, crafted with care.
+                    </p>
+                    <button class="hero-btn" onclick="showPage('shop')">
+                        <i class="fas fa-shopping-bag"></i> Shop Now
+                    </button>
+                </div>
+            </section>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>100% Natural & Raw</h3>
+                    <p>Unprocessed honey that retains all natural enzymes, vitamins, and antioxidants.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bee"></i>
+                    </div>
+                    <h3>Local Nigerian Bees</h3>
+                    <p>Harvested sustainably from local beekeepers across Nigeria.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Wellness Focused</h3>
+                    <p>Every product chosen for its natural healing properties.</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Featured Products</h2>
+            <div class="product-showcase" id="featuredProducts"></div>
+
+            <!-- Testimonials Section -->
+            <section class="testimonials">
+                <h2>What Our Customers Say</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"The raw honey from KKEA has transformed my morning routine. My energy levels are up!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AO</div>
+                            <div>
+                                <div style="font-weight: 600;">Amina O.</div>
+                                <div style="font-size: 0.9rem; opacity: 0.8;">Lagos, Nigeria</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"I've tried many shea butters, but KKEA's organic version is truly exceptional."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">TC</div>
+                            <div>
+                                <div style="font-weight: 600;">Tunde C.</div>
+                                <div style="font-size: 0.9rem; opacity: 0.8;">Abuja, Nigeria</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"The wellness counseling session helped me create a personalized natural health plan."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">KE</div>
+                            <div>
+                                <div style="font-weight: 600;">Kemi E.</div>
+                                <div style="font-size: 0.9rem; opacity: 0.8;">Port Harcourt</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter Section -->
+            <section class="newsletter">
+                <h3>Join Our Wellness Community</h3>
+                <p>Subscribe for exclusive offers, natural health tips, and early access to new products.</p>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </section>
+        </div>
+
+        <!-- Shop Page -->
+        <div id="shop" class="page">
+            <h1 class="section-title">Our Natural Products</h1>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 2rem; color: #666;">
+                Discover our curated collection of pure, natural wellness products sourced directly from Nigerian artisans.
+            </p>
+            <div class="product-grid" id="productGrid"></div>
+        </div>
+
+        <!-- Booking Page -->
+        <div id="booking" class="page">
+            <h1 class="section-title">Health Counseling Booking</h1>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 2rem; color: #666;">
+                Schedule a personalized wellness consultation with our natural health experts.
+            </p>
+            <div class="booking-form">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="+234 80X XXX XXXX">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Preferred Time</label>
+                            <input type="time" id="time" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Counseling Type</label>
+                        <select id="type" required>
+                            <option value="">Select a consultation type</option>
+                            <option value="nutrition">🥗 Nutritional Counseling</option>
+                            <option value="herbal">🌿 Herbal Medicine Consultation</option>
+                            <option value="wellness">✨ General Wellness Planning</option>
+                            <option value="detox">🧘 Detox & Cleanse Program</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Additional Notes</label>
+                        <textarea id="notes" rows="3" placeholder="Share your health goals..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Book via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Blog Page -->
+        <div id="blog" class="page">
+            <h1 class="section-title">Wellness Blog</h1>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 2rem; color: #666;">
+                Discover natural health tips, product guides, and wellness inspiration.
+            </p>
+            <div class="blog-grid" id="blogGrid"></div>
+        </div>
+
+        <!-- Blog Detail Page -->
+        <div id="blogDetail" class="page">
+            <button onclick="showPage('blog')" style="margin-bottom: 1.5rem; padding: 0.6rem 1.3rem; background: var(--forest-green); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 500;">
+                ← Back to Blog
+            </button>
+            <div id="blogDetailContent" class="blog-detail-content"></div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page">
+            <h1 class="section-title">Contact Us</h1>
+            <div class="contact-card">
+                <h3 style="margin-bottom: 1.2rem;">Get in Touch</h3>
+                <p style="margin-bottom: 1.5rem; color: #666;">
+                    Have questions? Reach out via phone, email, or visit us in Lagos.
+                </p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <strong>Phone</strong><br>
+                            <a href="tel:+23480858169095">+234 808 581 69095</a><br>
+                            <a href="tel:+2348056066351">+234 805 606 6351</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <strong>Email</strong><br>
+                            <a href="mailto:adigunkikelomocftd@gmail.com">adigunkikelomocftd@gmail.com</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <strong>Location</strong><br>
+                            Lagos, Nigeria<br>
+                            <small style="color: #888; display: block; margin-top: 0.3rem;">Nationwide delivery</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #eee; text-align: left;">
+                    <h4 style="margin-bottom: 0.8rem;">Business Hours</h4>
+                    <div style="display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px dashed #eee;">
+                        <span>Monday - Friday</span>
+                        <strong>9:00 AM - 6:00 PM</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px dashed #eee;">
+                        <span>Saturday</span>
+                        <strong>10:00 AM - 4:00 PM</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 0.4rem 0;">
+                        <span>Sunday</span>
+                        <strong>Closed</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()" aria-label="Close modal">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+            <span class="close" onclick="toggleCart(); closeCartAfterAction();" style="position: static; font-size: 1.6rem;">&times;</span>
+        </div>
+        <div id="cartItems" style="flex-grow: 1;"></div>
+        <div class="cart-total" id="cartTotal">Total: ₦0</div>
+        <button class="checkout-btn" onclick="checkout(); closeCartAfterAction();">
+            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+        </button>
+        <p style="text-align: center; margin-top: 0.8rem; color: #888; font-size: 0.85rem;">
+            <i class="fas fa-lock"></i> Secure • Free delivery in Lagos
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>KKEA Honey</h3>
+                <p>Sweetness From Nature</p>
+                <p>Pure · Raw · Delicious</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('shop')">Shop</a>
+                <a onclick="showPage('booking')">Book Counseling</a>
+                <a onclick="showPage('blog')">Blog</a>
+                <a onclick="showPage('contact')">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-phone"></i> +234 808 581 69095</p>
+                <p><i class="fas fa-envelope"></i> adigunkikelomocftd@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> KKEA Honey. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Products Data with REAL IMAGE URLs (using placeholder images - replace with your actual product images)
+        const products = [
+            {
+                id: 1,
+                name: "Pure Raw Honey",
+                price: 5000,
+                category: "honey",
+                description: "100% natural, raw honey harvested from local Nigerian bees.",
+                // Replace with your actual image URL: "https://yourdomain.com/images/raw-honey.jpg"
+                image: "https://placehold.co/400x300/e8b13e/2d3e2f?text=Raw+Honey&font=roboto",
+                details: "Our signature raw honey is unprocessed and unfiltered, preserving all natural enzymes, vitamins, and minerals. Perfect for daily wellness, cooking, and natural remedies.",
+                badge: "Best Seller"
+            },
+            {
+                id: 2,
+                name: "Organic Shea Butter",
+                price: 4500,
+                category: "skincare",
+                description: "Original, unrefined shea butter for skin and hair care.",
+                image: "https://placehold.co/400x300/f5e6d3/2d3e2f?text=Shea+Butter&font=roboto",
+                details: "100% pure, unrefined shea butter sourced from local women cooperatives. Excellent for moisturizing, healing, and natural skin care.",
+                badge: "Eco-Friendly"
+            },
+            {
+                id: 3,
+                name: "Cold-Pressed Neem Oil",
+                price: 3500,
+                category: "oils",
+                description: "Pure neem oil for skin care, hair treatment, and organic gardening.",
+                image: "https://placehold.co/400x300/8fbc8f/2d3e2f?text=Neem+Oil&font=roboto",
+                details: "Cold-pressed neem oil extracted from premium neem seeds. Perfect for natural skincare, hair care, and organic pest control.",
+                badge: "Multi-Use"
+            },
+            {
+                id: 4,
+                name: "Premium Sesame Seeds",
+                price: 3000,
+                category: "seeds",
+                description: "High-quality sesame seeds for cooking and nutrition.",
+                image: "https://placehold.co/400x300/f5deb3/2d3e2f?text=Sesame+Seeds&font=roboto",
+                details: "Premium quality sesame seeds, rich in healthy fats, protein, and minerals. Great for cooking, baking, and smoothies.",
+                badge: "Nutrient-Dense"
+            },
+            {
+                id: 5,
+                name: "Organic Turmeric Powder",
+                price: 2000,
+                category: "spices",
+                description: "Freshly ground organic turmeric powder rich in curcumin.",
+                image: "https://placehold.co/400x300/ffa500/2d3e2f?text=Turmeric&font=roboto",
+                details: "Freshly ground organic turmeric powder. Rich in curcumin, perfect for cooking, golden milk, and natural healing.",
+                badge: "Anti-Inflammatory"
+            },
+            {
+                id: 6,
+                name: "Sun-Dried Ginger Powder",
+                price: 2000,
+                category: "spices",
+                description: "Aromatic ginger powder made from sun-dried Nigerian ginger.",
+                image: "https://placehold.co/400x300/d2b48c/2d3e2f?text=Ginger&font=roboto",
+                details: "Aromatic ginger powder made from sun-dried ginger roots. Perfect for teas, cooking, and natural remedies.",
+                badge: "Immune Support"
+            },
+            {
+                id: 7,
+                name: "Ceylon Cinnamon Sticks",
+                price: 2500,
+                category: "spices",
+                description: "Premium Ceylon cinnamon sticks for tea and cooking.",
+                image: "https://placehold.co/400x300/cd853f/2d3e2f?text=Cinnamon&font=roboto",
+                details: "Premium quality Ceylon cinnamon sticks. Perfect for tea, mulled drinks, baking, and natural remedies.",
+                badge: "Premium"
+            },
+            {
+                id: 8,
+                name: "Wild Rosemary Leaves",
+                price: 1500,
+                category: "herbs",
+                description: "Sun-dried wild rosemary leaves for culinary and medicinal use.",
+                image: "https://placehold.co/400x300/90ee90/2d3e2f?text=Rosemary&font=roboto",
+                details: "Aromatic sun-dried wild rosemary leaves. Excellent for cooking, teas, and natural health remedies.",
+                badge: "Wild Harvested"
+            }
+        ];
+
+        // Blog Posts Data
+        const blogPosts = [
+            {
+                id: 1,
+                title: "10 Health Benefits of Raw Honey",
+                category: "Nutrition",
+                excerpt: "Discover the amazing health benefits of consuming raw, unprocessed honey daily...",
+                content: "<h2>The Golden Elixir: Raw Honey Benefits</h2><p>Raw honey has been used for centuries as both food and medicine. Here are 10 scientifically-backed benefits:</p><h3>1. Rich in Antioxidants</h3><p>Raw honey contains important antioxidants like flavonoids and phenolic acids...</p><h3>2. Antibacterial Properties</h3><p>Thanks to its hydrogen peroxide content, raw honey naturally fights bacteria...</p>",
+                image: "https://placehold.co/600x400/e8b13e/2d3e2f?text=Honey+Benefits&font=roboto",
+                date: "2026-02-15",
+                author: "Dr. Adigun"
+            },
+            {
+                id: 2,
+                title: "The Magic of Shea Butter for Skin",
+                category: "Skincare",
+                excerpt: "Learn why original shea butter is the ultimate natural moisturizer...",
+                content: "<h2>Why Shea Butter is Nature's Moisturizer</h2><p>Unrefined shea butter has incredible benefits for skin health...</p>",
+                image: "https://placehold.co/600x400/f5e6d3/2d3e2f?text=Shea+Butter&font=roboto",
+                date: "2026-02-10",
+                author: "Kikelomo"
+            },
+            {
+                id: 3,
+                title: "Natural Remedies with Turmeric",
+                category: "Wellness",
+                excerpt: "How to use turmeric for inflammation and overall wellness...",
+                content: "<h2>The Golden Spice: Turmeric for Health</h2><p>Turmeric's active compound curcumin is a powerful anti-inflammatory...</p>",
+                image: "https://placehold.co/600x400/ffa500/2d3e2f?text=Turmeric&font=roboto",
+                date: "2026-02-05",
+                author: "Dr. Adigun"
+            }
+        ];
+
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('kkea_cart')) || [];
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+            localStorage.setItem('kkea_cart', JSON.stringify(cart));
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-basket"></i>
+                        <p>Your cart is empty</p>
+                        <button onclick="showPage('shop'); toggleCart(); closeCartAfterAction();" 
+                                style="margin-top: 1rem; padding: 0.6rem 1.3rem; background: var(--primary-gold); border: none; border-radius: 50px; color: var(--forest-green); font-weight: 600; cursor: pointer;">
+                            Start Shopping
+                        </button>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map(item => {
+                    const product = products.find(p => p.id === item.id);
+                    return `
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <img src="${product?.image}" alt="${product?.name}" onerror="this.parentElement.innerHTML='📦'">
+                            </div>
+                            <div class="cart-item-details">
+                                <div class="cart-item-title">${item.name}</div>
+                                <div class="cart-item-price">₦${item.price.toLocaleString()}</div>
+                                <div class="cart-item-quantity">
+                                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                    <span>${item.quantity}</span>
+                                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                                </div>
+                            </div>
+                            <button class="remove-item" onclick="removeFromCart(${item.id}); closeCartAfterAction();" aria-label="Remove item">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cartTotal').innerHTML = `
+                <span>Total:</span>
+                <span style="color: var(--primary-gold);">₦${total.toLocaleString()}</span>
+            `;
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if(!product) return;
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            renderCart();
+            
+            // Close cart after action on mobile
+            if(window.innerWidth < 769) {
+                closeCartAfterAction();
+            }
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if(!item) return;
+            
+            item.quantity += change;
+            
+            if(item.quantity <= 0) {
+                removeFromCart(productId);
+            } else {
+                renderCart();
+                updateCartCount();
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartCount();
+            renderCart();
+        }
+
+        // KEY FIX: Close cart after any action on mobile
+        function closeCartAfterAction() {
+            if(window.innerWidth < 769) {
+                toggleCart(false);
+            }
+        }
+
+        function toggleCart(forceOpen = null) {
+            const sidebar = document.getElementById('cartSidebar');
+            if(forceOpen === true) {
+                sidebar.classList.add('open');
+            } else if(forceOpen === false) {
+                sidebar.classList.remove('open');
+            } else {
+                sidebar.classList.toggle('open');
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            const phoneNumber = '2348058169095';
+            const orderDetails = cart.map(item => 
+                `• ${item.name} - ₦${item.price.toLocaleString()} × ${item.quantity}`
+            ).join('\n');
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            const message = encodeURIComponent(
+                `🛒 *New Order from KKEA Honey*\n\n` +
+                `${orderDetails}\n\n` + 
+                `*Total: ₦${total.toLocaleString()}*\n\n` +
+                `👤 Name: [Please provide]\n` +
+                `📱 Phone: [Please provide]\n` +
+                `📍 Address: [Please provide]`
+            );
+            
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+            closeCartAfterAction();
+        }
+
+        // Render products with REAL IMAGES
+        function renderProducts(containerId, filter = null) {
+            const container = document.getElementById(containerId);
+            let productsToRender = [...products];
+            
+            if (filter === 'featured') {
+                productsToRender = products.slice(0, 4);
+            }
+            
+            container.innerHTML = productsToRender.map(product => `
+                <div class="product-card" onclick="showProductDetail(${product.id})">
+                    ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.parentElement.innerHTML='<span style=\\'font-size:3rem\\'>🍯</span>'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">${product.name}</div>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">₦${product.price.toLocaleString()}</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id}); closeCartAfterAction();">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Product detail modal
+        function showProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            if(!product) return;
+            
+            const modal = document.getElementById('productModal');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.8rem; align-items: start;">
+                    <div style="text-align: center;">
+                        <div style="border-radius: 16px; overflow: hidden; margin: 0.5rem 0; border: 1px solid rgba(0,0,0,0.08);">
+                            <img src="${product.image}" alt="${product.name}" style="width: 100%; height: auto; display: block;" onerror="this.parentElement.innerHTML='<div style=\\'height:250px; display:flex; align-items:center; justify-content:center; font-size:4rem\\'>🍯</div>'">
+                        </div>
+                        ${product.badge ? `<div style="display: inline-block; background: var(--primary-gold); color: var(--forest-green); padding: 0.3rem 1rem; border-radius: 30px; font-weight: 600; margin: 0.5rem 0; font-size: 0.9rem;">${product.badge}</div>` : ''}
+                    </div>
+                    <div>
+                        <h2 style="font-size: 1.8rem; margin-bottom: 0.4rem;">${product.name}</h2>
+                        <div style="color: var(--primary-gold); font-size: 2rem; font-weight: 700; margin: 0.8rem 0;">₦${product.price.toLocaleString()}</div>
+                        <p style="margin: 1rem 0; line-height: 1.6; color: #555;">${product.description}</p>
+                        
+                        <div style="background: var(--cream-bg); padding: 1.2rem; border-radius: 10px; margin: 1.2rem 0; border: 1px solid rgba(0,0,0,0.05);">
+                            <h4 style="margin-bottom: 0.6rem;"><i class="fas fa-info-circle"></i> Details</h4>
+                            <p style="line-height: 1.6; font-size: 0.95rem;">${product.details}</p>
+                            <p style="margin-top: 0.8rem;"><strong>Category:</strong> ${product.category}</p>
+                        </div>
+                        
+                        <button class="add-to-cart" onclick="addToCart(${product.id}); closeModal(); closeCartAfterAction();" 
+                                style="padding: 0.9rem; font-size: 1rem; margin-top: 0.3rem;">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        // Render blog with images
+        function renderBlog() {
+            const container = document.getElementById('blogGrid');
+            container.innerHTML = blogPosts.map(post => `
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="${post.image}" alt="${post.title}" onerror="this.parentElement.innerHTML='<span style=\\'font-size:3rem\\'>📰</span>'">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">${post.category}</span>
+                        <h3 class="blog-title">${post.title}</h3>
+                        <p class="blog-excerpt">${post.excerpt}</p>
+                        <p style="color: #999; margin-bottom: 0.8rem; font-size: 0.9rem;">${post.date} • ${post.author}</p>
+                        <a class="read-more" onclick="showBlogPost(${post.id})">Read More →</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Blog post detail
+        function showBlogPost(postId) {
+            const post = blogPosts.find(p => p.id === postId);
+            if(!post) return;
+            
+            const container = document.getElementById('blogDetailContent');
+            
+            container.innerHTML = `
+                <h1 style="font-size: 2rem; margin-bottom: 0.8rem;">${post.title}</h1>
+                <div style="display: flex; gap: 1rem; margin: 0.8rem 0 1.5rem; color: #777; font-size: 0.95rem;">
+                    <span>${post.date}</span>
+                    <span>By ${post.author}</span>
+                    <span class="blog-category" style="margin-left: auto;">${post.category}</span>
+                </div>
+                <div style="border-radius: 12px; overflow: hidden; margin: 1.5rem 0; border: 1px solid rgba(0,0,0,0.08);">
+                    <img src="${post.image}" alt="${post.title}" style="width: 100%; height: auto; display: block;" onerror="this.parentElement.innerHTML='<div style=\\'height:300px; display:flex; align-items:center; justify-content:center; font-size:4rem; background:var(--cream-bg)\\'>📰</div>'">
+                </div>
+                <div style="line-height: 1.7; color: #333;">${post.content}</div>
+                
+                <div class="comments-section">
+                    <h3 style="margin-bottom: 1.2rem;">Comments</h3>
+                    <div id="comments-${post.id}">
+                        ${getComments(post.id)}
+                    </div>
+                    
+                    <form onsubmit="addComment(event, ${post.id})" style="margin-top: 1.5rem; background: var(--cream-bg); padding: 1.3rem; border-radius: 10px;">
+                        <h4 style="margin-bottom: 0.8rem;">Leave a Comment</h4>
+                        <div class="form-group">
+                            <input type="text" id="commentName-${post.id}" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="commentText-${post.id}" rows="3" placeholder="Your comment..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" style="padding: 0.8rem; background: var(--forest-green);">
+                            Post Comment
+                        </button>
+                    </form>
+                </div>
+            `;
+            
+            showPage('blogDetail');
+        }
+
+        // Comments functionality
+        function getComments(postId) {
+            const comments = JSON.parse(localStorage.getItem(`kkea_comments-${postId}`)) || [];
+            if (comments.length === 0) {
+                return '<p style="color: #999; text-align: center; padding: 1.5rem;">No comments yet. Be the first!</p>';
+            }
+            
+            return comments.map(comment => `
+                <div class="comment">
+                    <div class="comment-author">${comment.name}</div>
+                    <span class="comment-date">${comment.date}</span>
+                    <p style="margin-top: 0.4rem;">${comment.text}</p>
+                </div>
+            `).join('');
+        }
+
+        function addComment(event, postId) {
+            event.preventDefault();
+            
+            const name = document.getElementById(`commentName-${postId}`).value.trim();
+            const text = document.getElementById(`commentText-${postId}`).value.trim();
+            
+            if(!name || !text) return;
+            
+            const comments = JSON.parse(localStorage.getItem(`kkea_comments-${postId}`)) || [];
+            comments.unshift({ name, text, date: new Date().toLocaleDateString() });
+            localStorage.setItem(`kkea_comments-${postId}`, JSON.stringify(comments));
+            
+            document.getElementById(`comments-${postId}`).innerHTML = getComments(postId);
+            event.target.reset();
+        }
+
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            alert('Thank you for subscribing! 🎉');
+            event.target.reset();
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            // Update active states
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('onclick')?.includes(pageId)) {
+                    link.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                item.classList.remove('active');
+                if(item.getAttribute('onclick')?.includes(pageId) || 
+                   (pageId === 'home' && item.querySelector('i.fa-home'))) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Show page
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            // Re-render content
+            if (pageId === 'shop') renderProducts('productGrid');
+            else if (pageId === 'home') renderProducts('featuredProducts', 'featured');
+            else if (pageId === 'blog') renderBlog();
+            
+            // Close mobile cart when navigating
+            if(window.innerWidth < 769) {
+                toggleCart(false);
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Booking form
+        document.getElementById('bookingForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                type: document.getElementById('type').value,
+                notes: document.getElementById('notes').value
+            };
+            
+            const message = encodeURIComponent(
+                `📅 *New Counseling Booking*\n\n` +
+                `Name: ${formData.name}\n` +
+                `Email: ${formData.email}\n` +
+                `Phone: ${formData.phone}\n` +
+                `Date: ${formData.date}\n` +
+                `Time: ${formData.time}\n` +
+                `Type: ${formData.type}\n` +
+                `Notes: ${formData.notes || 'None'}`
+            );
+            
+            window.open(`https://wa.me/2348058169095?text=${message}`, '_blank');
+            alert('Booking request sent via WhatsApp!');
+            this.reset();
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            document.getElementById('date').setAttribute('min', new Date().toISOString().split('T')[0]);
+            
+            renderProducts('featuredProducts', 'featured');
+            renderProducts('productGrid');
+            renderBlog();
+            updateCartCount();
+            renderCart();
+            
+            // Close modal when clicking outside
+            window.onclick = function(event) {
+                const modal = document.getElementById('productModal');
+                if (event.target === modal) closeModal();
+            };
+            
+            // Close cart when clicking outside on mobile
+            document.addEventListener('click', function(event) {
+                const sidebar = document.getElementById('cartSidebar');
+                const cartIcon = document.querySelector('.cart-icon');
+                const mobileCartBtn = document.querySelector('.mobile-nav-item .fa-shopping-cart')?.closest('.mobile-nav-item');
+                
+                if(window.innerWidth < 769 && 
+                   sidebar.classList.contains('open') && 
+                   !sidebar.contains(event.target) && 
+                   !cartIcon?.contains(event.target) &&
+                   !mobileCartBtn?.contains(event.target)) {
+                    toggleCart(false);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
